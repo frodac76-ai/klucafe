@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="id" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KLU - Ngopi bawah pohon</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&amp;family=DM+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            forest: '#0F3D2D',
+            forestLight: '#1B5E4A',
+            forestMid: '#2D7A5E',
+            cream: '#F0F5F3',
+            warmOrange: '#A05C3E',
+            darkOrange: '#B8704D',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html, body { height: 100%; margin: 0; }
+    * { box-sizing: border-box; }
+    .font-display { font-family: 'Playfair Display', Georgia, serif; }
+    .font-body { font-family: 'DM Sans', sans-serif; }
+
+    .hero-gradient {
+      background: linear-gradient(135deg, #1B4332 0%, #2D6A4F 40%, #40916C 100%);
+    }
+
+    .float-in { opacity: 0; transform: translateY(40px); transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1); }
+    .float-in.visible { opacity: 1; transform: translateY(0); }
+
+    .card-hover { transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
+    .card-hover:hover { transform: translateY(-8px); box-shadow: 0 20px 60px rgba(27, 67, 50, 0.15); }
+
+    .cta-btn {
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+    .cta-btn::before {
+      content: '';
+      position: absolute;
+      top: 0; left: -100%; width: 100%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+      transition: left 0.5s ease;
+    }
+    .cta-btn:hover::before { left: 100%; }
+    .cta-btn:hover { transform: scale(1.05); box-shadow: 0 8px 30px rgba(188, 108, 37, 0.4); }
+
+    .testimonial-card { backdrop-filter: blur(10px); }
+
+    .leaf-pattern {
+      background-image: radial-gradient(circle at 20% 80%, rgba(45, 106, 79, 0.08) 0%, transparent 50%),
+                         radial-gradient(circle at 80% 20%, rgba(188, 108, 37, 0.06) 0%, transparent 50%);
+    }
+
+    .grain-overlay {
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    }
+
+    @keyframes pulse-soft {
+      0%, 100% { opacity: 0.6; }
+      50% { opacity: 1; }
+    }
+
+    .nav-scrolled {
+      background: rgba(27, 67, 50, 0.95);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 4px 30px rgba(0,0,0,0.1);
+    }
+
+    .product-img-wrap {
+      overflow: hidden;
+      border-radius: 1rem 1rem 0 0;
+    }
+    .product-img-wrap img {
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .card-hover:hover .product-img-wrap img {
+      transform: scale(1.08);
+    }
+
+    .star { color: #DDA15E; }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full font-body bg-white text-gray-800 overflow-auto" id="app-body">
+  <div class="w-full" id="main-wrapper">
+   <!-- NAVBAR -->
+   <nav id="navbar" class="fixed top-0 left-0 w-full z-50 transition-all duration-500 py-4 px-6 md:px-12">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+     <div class="flex items-center gap-3">
+      <img src="https://i.imgur.com/vsdubcG.jpeg" alt="KLU Logo" class="w-10 h-10 rounded-full object-cover border-2 border-white/30" loading="lazy" onerror="console.error('Image failed:', this.src); this.style.background='#2D6A4F'; this.alt='Logo';"> <span class="font-display text-white text-xl font-bold tracking-wide">KLU</span>
+     </div>
+     <div class="hidden md:flex items-center gap-8">
+      <a href="#about" class="text-white/80 hover:text-white text-sm font-medium transition-colors">Tentang</a> <a href="#menu" class="text-white/80 hover:text-white text-sm font-medium transition-colors">Menu</a> <a href="#keunggulan" class="text-white/80 hover:text-white text-sm font-medium transition-colors">Keunggulan</a> <a href="#testimoni" class="text-white/80 hover:text-white text-sm font-medium transition-colors">Testimoni</a> <a href="https://wa.me/" target="_blank" rel="noopener noreferrer" class="cta-btn bg-warmOrange text-white px-5 py-2.5 rounded-full text-sm font-semibold">Hubungi Kami</a>
+     </div><button id="mobile-menu-btn" class="md:hidden text-white" aria-label="Menu"> <i data-lucide="menu" class="w-6 h-6"></i> </button>
+    </div><!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden mt-4 bg-forest/95 backdrop-blur-lg rounded-2xl p-6 space-y-4">
+     <a href="#about" class="block text-white/90 font-medium">Tentang</a> <a href="#menu" class="block text-white/90 font-medium">Menu</a> <a href="#keunggulan" class="block text-white/90 font-medium">Keunggulan</a> <a href="#testimoni" class="block text-white/90 font-medium">Testimoni</a> <a href="https://wa.me/" target="_blank" rel="noopener noreferrer" class="block bg-warmOrange text-white text-center px-5 py-3 rounded-full font-semibold">Hubungi Kami</a>
+    </div>
+   </nav><!-- HERO SECTION -->
+   <section class="hero-gradient grain-overlay relative w-full overflow-hidden" style="min-height: 100%;">
+    <div class="absolute inset-0 opacity-10">
+     <div class="absolute top-20 right-20 w-72 h-72 bg-warmOrange rounded-full blur-3xl"></div>
+     <div class="absolute bottom-20 left-10 w-96 h-96 bg-forestMid rounded-full blur-3xl"></div>
+    </div>
+    <div class="relative z-10 max-w-7xl mx-auto px-6 md:px-12 pt-32 pb-20 flex flex-col lg:flex-row items-center gap-12 lg:gap-16">
+     <div class="flex-1 text-center lg:text-left">
+      <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/20 rounded-full px-4 py-2 mb-8">
+       <span class="w-2 h-2 bg-darkOrange rounded-full" style="animation: pulse-soft 2s infinite;"></span> <span class="text-black text-sm font-medium">Buka Setiap Hari • 11:00 - 22:00</span>
+      </div>
+      <h1 id="hero-headline" class="font-display text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-900 leading-tight mb-6"><span class="text-forest">Secangkir Kopi,</span><br><span class="text-warmOrange">Sejuta Cerita</span><br><span class="text-forest">di Pelukan Alam</span></h1>
+      <p id="hero-subheadline" class="text-black/75 text-lg md:text-xl leading-relaxed mb-10 max-w-xl mx-auto lg:mx-0">Temukan kedamaian di setiap tegukan. Café tersembunyi di tengah hijaunya alam Semarang.</p>
+      <div class="flex flex-col sm:flex-row items-center gap-4 justify-center lg:justify-start">
+       <a href="https://wa.me/" target="_blank" rel="noopener noreferrer" id="hero-cta-btn" class="cta-btn bg-warmOrange text-white px-8 py-4 rounded-full text-lg font-bold shadow-lg shadow-warmOrange/30 flex items-center gap-3"> <span id="hero-cta-text">Pesan Sekarang</span> <i data-lucide="arrow-right" class="w-5 h-5"></i> </a> <a href="#menu" class="text-white/80 hover:text-white flex items-center gap-2 font-medium transition-colors"> <i data-lucide="coffee" class="w-5 h-5"></i> Lihat Menu </a>
+      </div>
+      <div class="flex items-center gap-8 mt-12 justify-center lg:justify-start">
+       <div class="text-center">
+        <div class="text-3xl font-display font-bold text-black-400">
+         4.9
+        </div>
+        <div class="flex gap-0.5 justify-center mt-1">
+         <i data-lucide="star" class="w-4 h-4 star fill-current"></i> <i data-lucide="star" class="w-4 h-4 star fill-current"></i> <i data-lucide="star" class="w-4 h-4 star fill-current"></i> <i data-lucide="star" class="w-4 h-4 star fill-current"></i> <i data-lucide="star" class="w-4 h-4 star fill-current"></i>
+        </div>
+        <div class="text-black/50 text-xs mt-1">
+         Google Reviews
+        </div>
+       </div>
+       <div class="w-px h-12 bg-white/20"></div>
+       <div class="text-center">
+        <div class="text-3xl font-display font-bold text-amber-700">
+         500+
+        </div>
+        <div class="text-black/50 text-xs mt-1">
+         Pelanggan Puas
+        </div>
+       </div>
+       <div class="w-px h-12 bg-white20"></div>
+       <div class="text-center">
+        <div class="text-3xl font-display font-bold text-black-400">
+         3th
+        </div>
+        <div class="text-black/50 text-xs mt-1">
+         Melayani
+        </div>
+       </div>
+      </div>
+     </div>
+     <div class="flex-1 max-w-lg w-full">
+      <div class="relative">
+       <div class="absolute -inset-4 bg-gradient-to-br from-warmOrange/20 to-forestMid/20 rounded-3xl blur-2xl"></div><img src="https://i.imgur.com/bpqy68j.png" alt="KLU Café" class="relative w-full aspect-square object-cover rounded-3xl shadow-2xl border-2 border-white/10" loading="lazy" onerror="console.error('Image failed:', this.src); this.style.background='#2D6A4F'; this.alt='Café image';">
+      </div>
+     </div>
+    </div><!-- Wave divider -->
+    <div class="absolute bottom-0 left-0 w-full overflow-hidden leading-none">
+     <svg viewbox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto">
+      <path d="M0 120L60 105C120 90 240 60 360 52.5C480 45 600 60 720 67.5C840 75 960 75 1080 67.5C1200 60 1320 45 1380 37.5L1440 30V120H1380C1320 120 1200 120 1080 120C960 120 840 120 720 120C600 120 480 120 360 120C240 120 120 120 60 120H0Z" fill="#FEFAE0" />
+     </svg>
+    </div>
+   </section><!-- TENTANG KAMI -->
+   <section id="about" class="w-full bg-cream leaf-pattern py-20 md:py-28">
+    <div class="max-w-7xl mx-auto px-6 md:px-12">
+     <div class="flex flex-col lg:flex-row items-center gap-16">
+      <div class="flex-1 float-in">
+       <div class="relative">
+        <div class="absolute -top-4 -left-4 w-full h-full bg-forestMid/10 rounded-3xl"></div><img src="https://i.imgur.com/Nx9yuFo.png" alt="Suasana KLU Café" class="relative w-full rounded-3xl shadow-xl object-cover" style="max-height: 500px;" loading="lazy" onerror="console.error('Image failed:', this.src); this.style.background='#d4d4d4'; this.alt='Café atmosphere';">
+        <div class="absolute -bottom-6 -right-6 bg-white rounded-2xl shadow-lg p-4 flex items-center gap-3">
+         <div class="w-12 h-12 bg-forest rounded-full flex items-center justify-center">
+          <i data-lucide="leaf" class="w-6 h-6 text-white"></i>
+         </div>
+         <div>
+          <div class="font-bold text-forest text-sm">
+           100% Natural
+          </div>
+          <div class="text-gray-500 text-xs">
+           Suasana Alam Asri
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div class="flex-1 float-in">
+       <span class="inline-block text-warmOrange font-semibold text-sm uppercase tracking-widest mb-4">Tentang Kami</span>
+       <h2 id="about-title" class="font-display text-3xl md:text-4xl lg:text-5xl font-bold text-forest leading-tight mb-6">Suasana Ngopi di Alam,<br>
+         Bukan Sekadar Café</h2>
+       <p class="text-gray-600 leading-relaxed mb-6 text-lg">Ngopi bukan sekadar minum, tapi tentang menikmati momen. Di sini, kami menghadirkan pengalaman bersantai di tengah suasana alam yang asri, jauh dari hiruk pikuk kota.</p>
+       <p class="text-gray-600 leading-relaxed mb-8">Dikelilingi pepohonan rindang dan udara yang segar, setiap sudut kami dirancang untuk memberikan ketenangan dan kenyamanan. Kami menyajikan pilihan kopi terbaik, makanan hangat, dan ruang untuk berbagi cerita.</p>
+       <div class="flex flex-wrap gap-3">
+        <span class="bg-forest/10 text-forest px-4 py-2 rounded-full text-sm font-medium flex items-center gap-2"> <i data-lucide="camera" class="w-4 h-4"></i> Instagramable </span> <span class="bg-forest/10 text-forest px-4 py-2 rounded-full text-sm font-medium flex items-center gap-2"> <i data-lucide="trees" class="w-4 h-4"></i> Natural Aesthetic </span> <span class="bg-forest/10 text-forest px-4 py-2 rounded-full text-sm font-medium flex items-center gap-2"> <i data-lucide="heart" class="w-4 h-4"></i> Pet Friendly </span>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- MENU / PRODUK -->
+   <section id="menu" class="w-full bg-white py-20 md:py-28">
+    <div class="max-w-7xl mx-auto px-6 md:px-12">
+     <div class="text-center mb-16 float-in">
+      <span class="inline-block text-warmOrange font-semibold text-sm uppercase tracking-widest mb-4">Menu Pilihan</span>
+      <h2 class="font-display text-3xl md:text-4xl lg:text-5xl font-bold text-forest mb-4">Sajian Terbaik Kami</h2>
+      <p class="text-gray-500 max-w-lg mx-auto">Setiap hidangan dibuat dengan bahan berkualitas dan penuh cinta</p>
+     </div>
+     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+      <!-- Product 1 -->
+      <div class="card-hover bg-white rounded-2xl shadow-md border border-gray-100 overflow-hidden float-in">
+       <div class="product-img-wrap">
+        <img src="https://i.imgur.com/y2Uj7PH.png" alt="Manual Brew Coffee" class="w-full h-52 object-cover" loading="lazy" onerror="console.error('Image failed:', this.src); this.style.background='#e5e7eb'; this.alt='Product image';">
+       </div>
+       <div class="p-5">
+        <div class="flex items-center justify-between mb-2">
+         <h3 class="font-display font-bold text-forest text-lg">Manual Brew</h3><span class="text-warmOrange font-bold text-sm">25K</span>
+        </div>
+        <p class="text-gray-500 text-sm leading-relaxed">Kopi pilihan diseduh manual untuk cita rasa maksimal</p>
+       </div>
+      </div><!-- Product 2 -->
+      <div class="card-hover bg-white rounded-2xl shadow-md border border-gray-100 overflow-hidden float-in">
+       <div class="product-img-wrap">
+        <img src="https://i.imgur.com/MSdQbYF.png" alt="Kombucha" class="w-full h-52 object-cover" loading="lazy" onerror="console.error('Image failed:', this.src); this.style.background='#e5e7eb'; this.alt='Product image';">
+       </div>
+       <div class="p-5">
+        <div class="flex items-center justify-between mb-2">
+         <h3 class="font-display font-bold text-forest text-lg">Kombucha</h3><span class="text-warmOrange font-bold text-sm">30K</span>
+        </div>
+        <p class="text-gray-500 text-sm leading-relaxed">Minuman fermentasi segar yang menyehatkan</p>
+       </div>
+      </div><!-- Product 3 -->
+      <div class="card-hover bg-white rounded-2xl shadow-md border border-gray-100 overflow-hidden float-in">
+       <div class="product-img-wrap">
+        <img src="https://i.imgur.com/Mw1NyKN.png" alt="Chicken Parmigiana" class="w-full h-52 object-cover" loading="lazy" onerror="console.error('Image failed:', this.src); this.style.background='#e5e7eb'; this.alt='Product image';">
+       </div>
+       <div class="p-5">
+        <div class="flex items-center justify-between mb-2">
+         <h3 class="font-display font-bold text-forest text-lg">Chicken Parmi</h3><span class="text-warmOrange font-bold text-sm">45K</span>
+        </div>
+        <p class="text-gray-500 text-sm leading-relaxed">Ayam crispy dengan saus tomat dan keju leleh</p>
+       </div>
+      </div><!-- Product 4 -->
+      <div class="card-hover bg-white rounded-2xl shadow-md border border-gray-100 overflow-hidden float-in">
+       <div class="product-img-wrap">
+        <img src="https://i.imgur.com/ThTDewe.png" alt="Cold Brew" class="w-full h-52 object-cover" loading="lazy" onerror="console.error('Image failed:', this.src); this.style.background='#e5e7eb'; this.alt='Product image';">
+       </div>
+       <div class="p-5">
+        <div class="flex items-center justify-between mb-2">
+         <h3 class="font-display font-bold text-forest text-lg">Cold Brew</h3><span class="text-warmOrange font-bold text-sm">28K</span>
+        </div>
+        <p class="text-gray-500 text-sm leading-relaxed">Kopi dingin seduh 12 jam, smooth &amp; bold</p>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- KEUNGGULAN -->
+   <section id="keunggulan" class="w-full bg-forest py-20 md:py-28 relative overflow-hidden">
+    <div class="absolute inset-0 grain-overlay opacity-30"></div>
+    <div class="absolute top-0 right-0 w-96 h-96 bg-forestMid/20 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2"></div>
+    <div class="relative z-10 max-w-7xl mx-auto px-6 md:px-12">
+     <div class="text-center mb-16 float-in">
+      <span class="inline-block text-darkOrange font-semibold text-sm uppercase tracking-widest mb-4">Kenapa Kami?</span>
+      <h2 class="font-display text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-4">Keunggulan Kami</h2>
+     </div>
+     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+      <div class="float-in bg-white/10 backdrop-blur-sm border border-white/10 rounded-2xl p-8 text-center hover:bg-white/15 transition-colors">
+       <div class="w-16 h-16 bg-warmOrange/20 rounded-2xl flex items-center justify-center mx-auto mb-5">
+        <i data-lucide="leaf" class="w-8 h-8 text-darkOrange"></i>
+       </div>
+       <h3 class="font-display font-bold text-white text-xl mb-3">Bahan Fresh</h3>
+       <p class="text-white/60 text-sm leading-relaxed">Bahan baku pilihan yang selalu segar setiap harinya</p>
+      </div>
+      <div class="float-in bg-white/10 backdrop-blur-sm border border-white/10 rounded-2xl p-8 text-center hover:bg-white/15 transition-colors">
+       <div class="w-16 h-16 bg-warmOrange/20 rounded-2xl flex items-center justify-center mx-auto mb-5">
+        <i data-lucide="wallet" class="w-8 h-8 text-darkOrange"></i>
+       </div>
+       <h3 class="font-display font-bold text-white text-xl mb-3">Harga Terjangkau</h3>
+       <p class="text-white/60 text-sm leading-relaxed">Kualitas premium dengan harga yang ramah di kantong</p>
+      </div>
+      <div class="float-in bg-white/10 backdrop-blur-sm border border-white/10 rounded-2xl p-8 text-center hover:bg-white/15 transition-colors">
+       <div class="w-16 h-16 bg-warmOrange/20 rounded-2xl flex items-center justify-center mx-auto mb-5">
+        <i data-lucide="zap" class="w-8 h-8 text-darkOrange"></i>
+       </div>
+       <h3 class="font-display font-bold text-white text-xl mb-3">Pelayanan Cepat</h3>
+       <p class="text-white/60 text-sm leading-relaxed">Tim ramah yang siap melayani dengan sigap</p>
+      </div>
+      <div class="float-in bg-white/10 backdrop-blur-sm border border-white/10 rounded-2xl p-8 text-center hover:bg-white/15 transition-colors">
+       <div class="w-16 h-16 bg-warmOrange/20 rounded-2xl flex items-center justify-center mx-auto mb-5">
+        <i data-lucide="users" class="w-8 h-8 text-darkOrange"></i>
+       </div>
+       <h3 class="font-display font-bold text-white text-xl mb-3">Dipercaya 500+</h3>
+       <p class="text-white/60 text-sm leading-relaxed">Pelanggan setia yang terus kembali lagi</p>
+      </div>
+     </div>
+    </div>
+   </section><!-- TESTIMONI -->
+   <section id="testimoni" class="w-full bg-cream leaf-pattern py-20 md:py-28">
+    <div class="max-w-7xl mx-auto px-6 md:px-12">
+     <div class="text-center mb-16 float-in">
+      <span class="inline-block text-warmOrange font-semibold text-sm uppercase tracking-widest mb-4">Testimoni</span>
+      <h2 class="font-display text-3xl md:text-4xl lg:text-5xl font-bold text-forest mb-4">Kata Mereka</h2>
+     </div>
+     <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <!-- Testimoni 1 -->
+      <div class="float-in testimonial-card bg-white rounded-2xl p-8 shadow-md border border-gray-100 hover:shadow-lg transition-shadow">
+       <div class="flex gap-1 mb-4">
+        <i data-lucide="star" class="w-4 h-4 star fill-current"></i> <i data-lucide="star" class="w-4 h-4 star fill-current"></i> <i data-lucide="star" class="w-4 h-4 star fill-current"></i> <i data-lucide="star" class="w-4 h-4 star fill-current"></i> <i data-lucide="star" class="w-4 h-4 star fill-current"></i>
+       </div>
+       <p class="text-gray-600 leading-relaxed mb-6 text-sm">"Kafe yang harus dijadikan top tier list untuk WFC di Semarang, suasananya yang sejuk memberikan kesan nyaman. Ditambah lokasinya yang jauh dari hingar bingar kendaraan. Makanannya juga enak, aku suka beef spagetinya. Kombuchanya juga seger!"</p>
+       <div class="flex items-center gap-3">
+        <div class="w-10 h-10 bg-forest rounded-full flex items-center justify-center text-white font-bold text-sm">
+         AW
+        </div>
+        <div>
+         <div class="font-bold text-forest text-sm">
+          Achmad Wikandaru
+         </div>
+         <div class="text-gray-400 text-xs">
+          Google Review
+         </div>
+        </div>
+       </div>
+      </div><!-- Testimoni 2 -->
+      <div class="float-in testimonial-card bg-white rounded-2xl p-8 shadow-md border border-gray-100 hover:shadow-lg transition-shadow">
+       <div class="flex gap-1 mb-4">
+        <i data-lucide="star" class="w-4 h-4 star fill-current"></i> <i data-lucide="star" class="w-4 h-4 star fill-current"></i> <i data-lucide="star" class="w-4 h-4 star fill-current"></i> <i data-lucide="star" class="w-4 h-4 star fill-current"></i> <i data-lucide="star" class="w-4 h-4 star fill-current"></i>
+       </div>
+       <p class="text-gray-600 leading-relaxed mb-6 text-sm">"Feels like home, this place is clean and comfy. If you sit indoors it feels like you were at the dining area in your home. The menu doesn't have too many varieties, which makes it easier to choose. Staff are polite and friendly. Pet friendly cafe!"</p>
+       <div class="flex items-center gap-3">
+        <div class="w-10 h-10 bg-warmOrange rounded-full flex items-center justify-center text-white font-bold text-sm">
+         DR
+        </div>
+        <div>
+         <div class="font-bold text-forest text-sm">
+          Dewanti Resi
+         </div>
+         <div class="text-gray-400 text-xs">
+          Google Review
+         </div>
+        </div>
+       </div>
+      </div><!-- Testimoni 3 -->
+      <div class="float-in testimonial-card bg-white rounded-2xl p-8 shadow-md border border-gray-100 hover:shadow-lg transition-shadow">
+       <div class="flex gap-1 mb-4">
+        <i data-lucide="star" class="w-4 h-4 star fill-current"></i> <i data-lucide="star" class="w-4 h-4 star fill-current"></i> <i data-lucide="star" class="w-4 h-4 star fill-current"></i> <i data-lucide="star" class="w-4 h-4 star fill-current"></i> <i data-lucide="star" class="w-4 h-4 star fill-current"></i>
+       </div>
+       <p class="text-gray-600 leading-relaxed mb-6 text-sm">"Rekomen banget buat kalian warga Tembalang dan Semarang, ambiancenya enak banget, paling cozy kalau kesininya sore dan malem. Buat nugas oke, buat ngedate oke, buat healing juga okee!"</p>
+       <div class="flex items-center gap-3">
+        <div class="w-10 h-10 bg-forestMid rounded-full flex items-center justify-center text-white font-bold text-sm">
+         NK
+        </div>
+        <div>
+         <div class="font-bold text-forest text-sm">
+          Nisrina K
+         </div>
+         <div class="text-gray-400 text-xs">
+          Google Review
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- CTA SECTION -->
+   <section class="w-full relative overflow-hidden py-20 md:py-28" style="background: linear-gradient(135deg, #1B4332 0%, #2D6A4F 50%, #BC6C25 100%);">
+    <div class="absolute inset-0 grain-overlay opacity-20"></div>
+    <div class="relative z-10 max-w-3xl mx-auto px-6 md:px-12 text-center float-in">
+     <h2 class="font-display text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-6">Pesan Sekarang &amp;<br>
+       Rasakan Sendiri!</h2>
+     <p class="text-white/70 text-lg mb-10 max-w-lg mx-auto">Jangan cuma baca, langsung datang dan nikmati suasana alam yang tak terlupakan</p>
+     <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+      <a href="https://wa.me/" target="_blank" rel="noopener noreferrer" class="cta-btn bg-white text-forest px-8 py-4 rounded-full text-lg font-bold shadow-xl flex items-center gap-3">
+       <svg class="w-6 h-6" viewbox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z" /><path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.492a.5.5 0 00.611.611l4.458-1.495A11.952 11.952 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-2.387 0-4.594-.822-6.34-2.197l-.442-.37-3.09 1.036 1.036-3.09-.37-.442A9.958 9.958 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z" />
+       </svg> Chat WhatsApp </a> <a href="https://www.instagram.com/klu.smg" target="_blank" rel="noopener noreferrer" class="text-white/80 hover:text-white flex items-center gap-2 font-medium transition-colors border border-white/30 px-6 py-4 rounded-full hover:bg-white/10"> <i data-lucide="instagram" class="w-5 h-5"></i> Follow Instagram </a>
+     </div>
+    </div>
+   </section><!-- FOOTER -->
+   <footer class="w-full bg-forest py-12">
+    <div class="max-w-7xl mx-auto px-6 md:px-12">
+     <div class="flex flex-col md:flex-row items-center justify-between gap-8">
+      <div class="flex items-center gap-3">
+       <img src="https://i.imgur.com/vsdubcG.jpeg" alt="KLU Logo" class="w-8 h-8 rounded-full object-cover" loading="lazy" onerror="console.error('Image failed:', this.src); this.style.background='#2D6A4F';"> <span class="font-display text-white font-bold text-lg">KLU</span>
+      </div>
+      <div class="flex items-center gap-6">
+       <a href="https://wa.me/" target="_blank" rel="noopener noreferrer" class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center text-white/70 hover:bg-white/20 hover:text-white transition-all"> <i data-lucide="phone" class="w-4 h-4"></i> </a> <a href="https://www.instagram.com/klu.smg" target="_blank" rel="noopener noreferrer" class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center text-white/70 hover:bg-white/20 hover:text-white transition-all"> <i data-lucide="instagram" class="w-4 h-4"></i> </a> <a href="https://maps.google.com" target="_blank" rel="noopener noreferrer" class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center text-white/70 hover:bg-white/20 hover:text-white transition-all"> <i data-lucide="map-pin" class="w-4 h-4"></i> </a>
+      </div>
+      <p id="footer-text-el" class="text-white/40 text-sm">© 2025 KLU Semarang. All rights reserved.</p>
+     </div>
+    </div>
+   </footer>
+  </div>
+  <script>
+    // Scroll animations
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, i) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => entry.target.classList.add('visible'), i * 100);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.float-in').forEach(el => observer.observe(el));
+
+    // Navbar scroll effect
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('nav-scrolled', window.scrollY > 50);
+    });
+
+    // Mobile menu
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    menuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    mobileMenu.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', (e) => {
+        e.preventDefault();
+        const target = document.querySelector(a.getAttribute('href'));
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+
+    // Element SDK
+    const defaultConfig = {
+      background_color: '#1B4332',
+      surface_color: '#FEFAE0',
+      text_color: '#FFFFFF',
+      primary_action_color: '#BC6C25',
+      secondary_action_color: '#DDA15E',
+      font_family: 'Playfair Display',
+      font_size: 16,
+      hero_headline: 'Secangkir Kopi, Sejuta Cerita di Pelukan Alam',
+      hero_subheadline: 'Temukan kedamaian di setiap tegukan. Café tersembunyi di tengah hijaunya alam Semarang.',
+      cta_button_text: 'Pesan Sekarang',
+      about_title: 'Suasana Ngopi di Alam, Bukan Sekadar Café',
+      footer_text: '© 2025 KLU Semarang. All rights reserved.'
+    };
+
+    async function onConfigChange(config) {
+      const c = key => config[key] || defaultConfig[key];
+      const font = c('font_family');
+      const baseSize = c('font_size');
+      const baseFontStack = `${font}, Georgia, serif`;
+      const bodyStack = `DM Sans, sans-serif`;
+
+      // Apply fonts
+      document.querySelectorAll('.font-display').forEach(el => {
+        el.style.fontFamily = baseFontStack;
+      });
+      document.querySelectorAll('h1, h2, h3').forEach(el => {
+        el.style.fontFamily = baseFontStack;
+      });
+
+      // Font sizes
+      const h1 = document.querySelector('h1');
+      if (h1) h1.style.fontSize = `${baseSize * 3.5}px`;
+      document.querySelectorAll('h2').forEach(el => el.style.fontSize = `${baseSize * 2.5}px`);
+
+      // Text content
+      const headline = document.getElementById('hero-headline');
+      if (headline) {
+        const text = c('hero_headline');
+        const parts = text.split(',');
+        if (parts.length > 1) {
+          headline.innerHTML = `${parts[0]},<br><span class="text-darkOrange">${parts[1]}</span><br>${parts.slice(2).join(',')}`;
+        } else {
+          headline.textContent = text;
+        }
+      }
+
+      const sub = document.getElementById('hero-subheadline');
+      if (sub) sub.textContent = c('hero_subheadline');
+
+      const ctaText = document.getElementById('hero-cta-text');
+      if (ctaText) ctaText.textContent = c('cta_button_text');
+
+      const aboutTitle = document.getElementById('about-title');
+      if (aboutTitle) {
+        const text = c('about_title');
+        const parts = text.split(',');
+        if (parts.length > 1) {
+          aboutTitle.innerHTML = `${parts[0]},<br>${parts.slice(1).join(',')}`;
+        } else {
+          aboutTitle.textContent = text;
+        }
+      }
+
+      const footerEl = document.getElementById('footer-text-el');
+      if (footerEl) footerEl.textContent = c('footer_text');
+    }
+
+    function mapToCapabilities(config) {
+      const c = key => config[key] || defaultConfig[key];
+      const make = (key) => ({
+        get: () => c(key),
+        set: (v) => { config[key] = v; window.elementSdk.setConfig({ [key]: v }); }
+      });
+      return {
+        recolorables: [
+          make('background_color'),
+          make('surface_color'),
+          make('text_color'),
+          make('primary_action_color'),
+          make('secondary_action_color')
+        ],
+        borderables: [],
+        fontEditable: make('font_family'),
+        fontSizeable: make('font_size')
+      };
+    }
+
+    function mapToEditPanelValues(config) {
+      const c = key => config[key] || defaultConfig[key];
+      return new Map([
+        ['hero_headline', c('hero_headline')],
+        ['hero_subheadline', c('hero_subheadline')],
+        ['cta_button_text', c('cta_button_text')],
+        ['about_title', c('about_title')],
+        ['footer_text', c('footer_text')]
+      ]);
+    }
+
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange,
+        mapToCapabilities,
+        mapToEditPanelValues
+      });
+    }
+
+    lucide.createIcons();
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9ec37ab8b75b0a9d',t:'MTc3NjE3Nzc3MC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
